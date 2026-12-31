@@ -1,0 +1,37 @@
+import React, { useMemo, useState } from 'react';
+import { BookOpen, ChevronDown, CloudSnow, Database, Leaf, Search, ShieldAlert, Sprout } from 'lucide-react';
+import './snow-analysis.css';
+
+const references=[
+  ['ICAR knowledge resources','https://www.icar.org.in/index.php/en/technologies-and-knowledge-resources','Landing page reviewed · links to ICAR digital resources and compendia'],
+  ['ICAR publications','https://www.icar.gov.in/en/all-publications','Attached reference · not yet extracted'],
+  ['FAO · Upper Himalayan agriculture','https://www.fao.org/4/x5672e/x5672e02.htm','Reviewed · describes distinct Western Himalayan agro-climatic zones and local variability'],
+  ['FAO · Traditional farming in Himalayan cold deserts','https://www.fao.org/4/x5672e/x5672e06.htm','Reviewed · describes location-specific crop sequencing, rotations and traditional germplasm'],
+  ['FAO AGRIS','https://agris.fao.org/','Attached research index · individual studies require review'],
+  ['ICAR journal · Quinoa in Ladakh','https://epubs.icar.org.in/index.php/ijee/article/view/112523','Attached paper link · findings require extraction'],
+  ['ICAR journal · Buckwheat in Ladakh','https://epubs.icar.org.in/index.php/IJEE/article/view/122628','Attached paper link · findings require extraction']
+];
+const entries=[
+  {type:'CLIMATE & SNOW',title:'Three different snow-growing situations',text:'A short summer after snowmelt, a plant dormant beneath winter snow, and a crop protected in a greenhouse are different systems. Record snow-cover duration, frost timing, sunlight, wind, altitude and local growing window separately. Never treat “snow region” as a single climate.',source:'FAO describes distinct cold-desert and temperate Himalayan zones, with strong local variation.',href:'https://www.fao.org/4/x5672e/x5672e02.htm'},
+  {type:'FIELD DIAGNOSIS',title:'Keep surface clues separate from soil facts',text:'A soil photo may show surface color, visible stones and vegetation. It cannot establish soil depth, texture beneath the surface, drainage, fertility, pH or the remaining frost-free season. Record each as observed, user-reported or unknown.'},
+  {type:'SNOW & FROST',title:'Protect soil through thaw and refreeze',text:'Avoid working frozen or saturated ground. Observe where meltwater pools or carries soil. Keep bare soil covered with local plant residue where suitable, maintain safe terrace edges, and use a breathable cover for vulnerable seedlings when frost is expected.'},
+  {type:'CROP RECORD · CEREAL',title:'Barley and wheat',text:'Research short-season, locally adapted varieties and sowing windows. The FAO regional chapter describes barley and wheat among crops grown in Western Himalayan cold-desert systems; it does not provide a universal variety, maturity period or guaranteed harvest.',source:'FAO · Folk agronomy, including crop sequence and local germplasm.',href:'https://www.fao.org/4/x5672e/x5672e06.htm'},
+  {type:'CROP RECORD · PSEUDOCEREAL',title:'Buckwheat and quinoa',text:'The attached note links to Ladakh research on buckwheat and quinoa. The FAO regional chapter also describes buckwheat in local crop sequences. Keep each record tied to its tested location, variety, trial conditions and source pages. Suitability elsewhere remains unverified.',source:'FAO · Folk agronomy; ICAR journal links supplied for Ladakh studies.',href:'https://www.fao.org/4/x5672e/x5672e06.htm'},
+  {type:'LOCAL KNOWLEDGE',title:'Seed selection, rotations & timing',text:'The FAO account describes locally maintained germplasm, crop sequencing around ripening and winter onset, and rotations that include legumes in some places. Treat these as regional practices to discuss with local growers, not universal prescriptions.',source:'FAO · Folk agronomy.',href:'https://www.fao.org/4/x5672e/x5672e06.htm'},
+  {type:'CROP RECORD · VEGETABLE',title:'Leafy greens and root crops',text:'Spinach and other locally tested leafy greens, along with quick root vegetables, are candidate categories for short cool seasons. Compare frost exposure, bed depth, drainage, shade and locally proven maturity before recommending.'},
+  {type:'HORTICULTURE',title:'Temperate fruits',text:'Apple, apricot and plum need region-specific records for winter dormancy, chilling needs, spring frost, pollination and orchard management. A broad snow-region label is not enough to choose a fruit crop.'},
+  {type:'PROTECTED CULTIVATION',title:'Shelter changes the growing system',text:'Greenhouses, passive solar structures, low covers and insulated beds alter light, ventilation, water and frost exposure. Store construction type, operating needs, local evidence and limits separately from outdoor crop records.'},
+  {type:'EVIDENCE STANDARD',title:'Attach conditions to every claim',text:'For each crop and variety, capture institution or author, document title, publication date, region, elevation when stated, experimental conditions, source page, recommendation, limitations and verification status. Preserve conflicting findings rather than averaging them into a universal rule.'}
+];
+
+export default function SnowKnowledge(){
+ const [query,setQuery]=useState('');
+ const items=useMemo(()=>entries.filter(x=>(x.type+x.title+x.text).toLowerCase().includes(query.toLowerCase())),[query]);
+ return <div className="snow-workspace"><header className="snow-hero glass-panel"><div className="snow-orb"><CloudSnow size={24}/></div><div className="eyebrow">STRUCTURED KNOWLEDGE · SNOW & COLD REGIONS</div><h1>Growing where<br/><em>winter stays longer.</em></h1><p>A cautious, source-linked starting library for Himā. Recommendations stay tied to region and evidence; unknown requirements remain unknown.</p></header>
+  <div className="kb-status glass-panel"><Database size={18}/><div><b>Reference registry is seeded from your attached note</b><small>The FAO regional chapters and ICAR landing page were reviewed for the limited claims linked below. Most listed crop pages have not yet been extracted into verified crop facts. Every entry remains a research guide, not a universal field recipe.</small></div><span>10 TOPICS</span></div>
+  <label className="source-search kb-snow-search"><Search size={15}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search snow, crop, frost, evidence…"/><span>{items.length} topics</span></label>
+  <div className="snow-kb-grid">{items.map(item=><details className="snow-kb-card glass-panel" key={item.title}><summary><span className="eyebrow">{item.type}</span><b>{item.title}</b><ChevronDown size={15}/></summary><p>{item.text}</p>{item.source&&<a className="kb-entry-source" href={item.href} target="_blank" rel="noreferrer">Source: {item.source} ↗</a>}</details>)}</div>
+  <section className="snow-source-registry glass-panel"><div className="eyebrow">SOURCE REGISTRY</div><h2>ICAR, FAO and research links</h2><p>Each source needs document extraction and page-level citation before its specific recommendations can populate the crop records.</p><div className="source-list">{references.map(([name,url,status])=><a href={url} target="_blank" rel="noreferrer" key={name}><b>{name}</b><small>{status}</small></a>)}</div></section>
+  <div className="kb-status kb-caution glass-panel"><ShieldAlert size={17}/><div><b>Evidence boundary</b><small>No generic snow-region crop guarantee. Check local varieties, snow-free season, frost history, water flow, wall condition and soil readiness before planting.</small></div><Leaf size={17}/></div>
+ </div>;
+}
